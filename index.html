@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نضال في وجه زحف الرمال | مشروع المواطنة</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #c2a36b;
+            /* Sand Gold */
+            --primary-dark: #8b6f3d;
+            --secondary: #4a6c6f;
+            /* Desert Plant Green */
+            --background: #fdfbf7;
+            --surface: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-direction: row-reverse;
+        }
+
+        .logo img.site-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid rgba(194, 163, 107, 0.2);
+            background: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* --- Hero Carousel Slider --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+        }
+
+        .carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3));
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #f0f0f0;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(194, 163, 107, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(194, 163, 107, 0.4);
+        }
+
+        /* --- Main Content Section --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -10px;
+            right: 25%;
+            border-radius: 5px;
+        }
+
+        /* Content Blocks Grid */
+        .content-box {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .content-box:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .content-text {
+            flex: 1;
+        }
+
+        .content-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-image img,
+        .content-image video {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .content-image video {
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .content-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .content-text h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* --- Solutions Cards --- */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .solution-card {
+            background: var(--surface);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--secondary);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .solution-card:hover::before {
+            height: 100%;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            color: white;
+        }
+
+        .solution-card:hover h4,
+        .solution-card:hover p,
+        .solution-card:hover i {
+            color: white;
+        }
+
+        .solution-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .solution-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        /* --- Team Section --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--surface);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            border: 4px solid rgba(194, 163, 107, 0.3);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.05);
+            background-color: var(--secondary);
+            border-color: rgba(74, 108, 111, 0.3);
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .team-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        /* --- Contact Form --- */
+        .contact-section {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 60px auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(194, 163, 107, 0.2);
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 5px solid var(--primary);
+        }
+
+        footer .social-links {
+            margin: 20px 0;
+        }
+
+        footer .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        footer .social-links a:hover {
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            /* Add hamburger menu logic later if needed */
+            .content-box,
+            .content-box:nth-child(even),
+            .solution-card[style*="flex-direction: row"] {
+                flex-direction: column !important;
+                text-align: right !important;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo"><img src="Screenshot 2026-04-12 093245.png" alt="شعار المشروع" class="site-logo"> مشروع المواطنة</a>
+        <ul class="nav-links">
+            <li><a href="#about">عن المشروع</a></li>
+            <li><a href="#stages">مراحل المشروع</a></li>
+
+            <li><a href="#solutions">الحلول</a></li>
+            <li><a href="#team">فريق العمل</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section (Carousel Image Slider) -->
+    <header class="hero">
+        <div class="carousel">
+            <div class="slide active"
+                style="background-image: url('assets/WhatsApp%20Image%202026-04-08%20at%202.18.36%20PM.jpeg');">
+            </div>
+            <div class="slide"
+                style="background-image: url('assets/WhatsApp%20Image%202026-04-08%20at%202.18.54%20PM.jpeg');">
+            </div>
+            <div class="slide">
+                <video autoplay muted loop playsinline>
+                    <source src="WhatsApp Video 2026-04-08 at 2.15.47 PM.mp4" type="video/mp4">
+                    المتصفح لديك لا يدعم عرض الفيديو.
+                </video>
+            </div>
+
+        </div>
+
+        <div class="hero-content">
+            <h1>نضال في وجه زحف الرمال</h1>
+            <p>مشروع وطني لحماية البيئة وتأمين الطرق المعبدة واستدامة الموارد للأجيال القادمة.</p>
+            <a href="#about" class="btn">اكتشف المزيد</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- About Section -->
+        <section id="about" class="content-box">
+            <div class="content-text">
+                <h3><i class="fas fa-info-circle"></i> ما هو المشروع؟</h3>
+                <p>
+                    إن ظاهرة زحف الرمال تمثل تحديًا بيئيًا ضخمًا يواجه مجتمعاتنا والطرق السريعة.
+                    يهدف "مشروع المواطنة" إلى تسليط الضوء على هذه الأزمة ووضع خطوات استباقية للحد منها.
+                    نحن نعمل بشغف مع المؤسسات والشباب لدراسة اتجاهات الرياح وتطبيق أساليب مستدامة تحمي البنية التحتية من
+                    هذا الخطر الزاحف.
+                </p>
+            </div>
+            <div class="content-image">
+                <video controls autoplay muted loop playsinline style="width:100%; height:auto; border-radius:20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                    <source src="WhatsApp Video 2026-04-12 at 9.37.18 AM.mp4" type="video/mp4">
+                    المتصفح لديك لا يدعم عرض الفيديو.
+                </video>
+            </div>
+        </section>
+
+        <!-- Project Stages -->
+        <section id="stages" style="margin-bottom: 80px;">
+            <div class="section-header">
+                <h2>مراحل المشروع </h2>
+            </div>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="../زحف الرمال/assets/project_stages.jpeg" alt="مراحل المشروع" style="width: 100%; max-width: 900px; height: auto; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+            </div>
+            <p style="text-align:center; max-width:800px; margin: 0 auto 40px;">انطلق مشروع "نضال في وجه زحف الرمال" عبر
+                سلسلة من المراحل المدروسة للتأكد من فاعلية الحلول والوصول إلى أفضل النتائج.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr; gap: 30px;">
+
+                <!-- Stage 1 -->
+                <div class="solution-card"
+                    style="text-align: right; display: flex; flex-direction: row; align-items: center; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <i class="fas fa-search" style="margin: 0; font-size: 2.5rem;"></i>
+                            <h4 style="margin: 0; font-size: 1.5rem;">المرحلة الأولى: تحديد المشكلة وتشكيل المجموعات
+                            </h4>
+                        </div>
+                        <p>تم تهيئة الطالبات للتعرف على مشروع المواطنة وأهدافه. وعبر التصويت الديمقراطي بين القضايا
+                            المجتمعية، تم اختيار <strong>"زحف الرمال"</strong> كقضية المشروع. تم تقسيم المجموعات وتوزيع
+                            المهام، واختيار اسم المشروع وتصميم شعار يعبر عن الانتماء والحلول البيئية كالتشجير.</p>
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <img src="assets/WhatsApp%20Image%202026-04-12%20at%204.37.12%20PM.jpeg" alt="المرحلة الأولى"
+                            style="width: 100%; max-width: 400px; height: auto; max-height: 300px; object-fit: contain; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); background-color: rgba(0,0,0,0.03);">
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="solution-card"
+                    style="text-align: right; display: flex; flex-direction: row; align-items: center; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <i class="fas fa-database" style="margin: 0; font-size: 2.5rem;"></i>
+                            <h4 style="margin: 0; font-size: 1.5rem;">المرحلة الثانية: جمع البيانات والمعلومات والقوانين
+                            </h4>
+                        </div>
+                        <p>الاعتماد على مصادر متنوعة كالموسوعة العمانية وشبكة الإنترنت لتكوين فهم دقيق. تم إجراء مقابلات
+                            مع
+                            مختصين وسكان محليين حول أضرار زحف الرمال وتأثيره الصحي. تم إعداد استبيانات لمعرفة آراء
+                            المجتمع،
+                            والقيام بزيارات ميدانية لمركز صحي الغينة، والاطلاع على القوانين وتجارب الدول.</p>
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <img src="assets/WhatsApp%20Image%202026-04-12%20at%204.35.13%20PM.jpeg"
+                            alt="المرحلة الثانية"
+                            style="width: 100%; max-width: 400px; height: auto; max-height: 300px; object-fit: contain; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); background-color: rgba(0,0,0,0.03);">
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="solution-card"
+                    style="text-align: right; display: flex; flex-direction: row; align-items: center; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <i class="fas fa-chart-pie" style="margin: 0; font-size: 2.5rem;"></i>
+                            <h4 style="margin: 0; font-size: 1.5rem;">المرحلة الثالثة: تحليل المعلومات واستخلاص النتائج
+                            </h4>
+                        </div>
+                        <p>تحليل إجابات الاستبيان والمقابلات وعرضها بصيغة مخططات لتسهيل الفهم. أظهرت النتائج الآثار
+                            السلبية
+                            المؤثرة لزحف الرمال والتأثيرات البيئية والصحية المباشرة. تم تحديد الأسباب الرئيسية كالرياح
+                            القوية وقلة الغطاء النباتي.</p>
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <img src="../زحف الرمال/assets/WhatsApp%20Image%202026-04-08%20at%201.21.25%20PM%20(1).jpeg"
+                            alt="المرحلة الثالثة"
+                            style="width: 100%; max-width: 400px; height: auto; max-height: 300px; object-fit: contain; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); background-color: rgba(0,0,0,0.03);">
+                    </div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="solution-card"
+                    style="text-align: right; display: flex; flex-direction: row; align-items: center; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <i class="fas fa-lightbulb" style="margin: 0; font-size: 2.5rem;"></i>
+                            <h4 style="margin: 0; font-size: 1.5rem;">المرحلة الرابعة: اقتراح الحلول المناسبة</h4>
+                        </div>
+                        <p>عقد جلسات عصف ذهني لمناقشة مجموعة من الحلول التي ستسهم في الحد من هذه الظاهرة؛ من ضمنها زراعة
+                            النباتات الصحراوية (التشجير)، إنشاء الحواجز أو مصدات الرياح الميكانيكية واستخدام التقنيات
+                            الحديثة لمراقبة مسارات الرمال.</p>
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <img src="../زحف الرمال/assets/WhatsApp%20Image%202026-04-08%20at%201.21.26%20PM.jpeg"
+                            alt="المرحلة الرابعة"
+                            style="width: 100%; max-width: 400px; height: auto; max-height: 300px; object-fit: contain; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); background-color: rgba(0,0,0,0.03);">
+                    </div>
+                </div>
+
+                <!-- Stage 5 -->
+                <div class="solution-card"
+                    style="text-align: right; display: flex; flex-direction: row; align-items: center; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <i class="fas fa-check-circle" style="margin: 0; font-size: 2.5rem;"></i>
+                            <h4 style="margin: 0; font-size: 1.5rem;">المرحلة الخامسة: تنفيذ الحلول والنتائج</h4>
+                        </div>
+                        <p>تنفيذ الأنشطة التوعوية للتعريف بخطورة المشكلة كاللوحات الإرشادية ووسائل التواصل الاجتماعي.
+                            وإطلاق
+                            المبادرات البيئية الفعالة التي تدعم التشجير لزرع النباتات الصحراوية القادرة على تثبيت التربة
+                            من
+                            أجل تشجيع المجتمع المدرسي على حماية البيئة المعمارية والطبيعية.</p>
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <img src="../زحف الرمال/assets/WhatsApp%20Image%202026-04-08%20at%201.21.27%20PM.jpeg"
+                            alt="المرحلة الخامسة"
+                            style="width: 100%; max-width: 400px; height: auto; max-height: 300px; object-fit: contain; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); background-color: rgba(0,0,0,0.03);">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Solutions Area -->
+        <section id="solutions">
+            <div class="section-header">
+                <h2>الحلول</h2>
+            </div>
+            <div style="display: grid; gap: 40px;">
+                <div>
+                    <h3 style="color: var(--primary-dark); margin-bottom: 20px;">الحلول الهندسية</h3>
+                    <div class="solutions-grid">
+                        <div class="solution-card">
+                            <i class="fas fa-seedling"></i>
+                            <h4>التشجير والمصدات الحيوية</h4>
+                            <p>زراعة أحزمة نباتية وأشجار مقاومة للجفاف تشكل حاجزًا طبيعيًا يكسر سرعة الرياح ويمنع زحف الرمال.</p>
+                        </div>
+                        <div class="solution-card">
+                            <i class="fas fa-layer-group"></i>
+                            <h4>المصدات الميكانيكية</h4>
+                            <p>بناء حواجز اصطناعية ذكية مصممة هندسيًا لتوجيه مسارات الرياح والرمال بعيدًا عن الطرق الحيوية.</p>
+                        </div>
+                        <div class="solution-card">
+                            <i class="fas fa-flask"></i>
+                            <h4>تثبيت الرمال كيميائياً</h4>
+                            <p>استخدام تقنيات مبتكرة وصديقة للبيئة مثل البكتيريا أو المواد اللاصقة التي تحول الرمال لطبقة قشرية متماسكة.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary-dark); margin-bottom: 20px;">الحلول التقنية</h3>
+                    <div class="solutions-grid">
+                        <div class="solution-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4><a href="https://moeom.my.canva.site/dag-xmnh01u" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">تطبيق رمال جارد</a></h4>
+                            <p>نظام ذكي لمتابعة رصد الرمال وتحديد المواقع وتحذير الفرق الميدانية في الوقت الحقيقي. <a href="https://moeom.my.canva.site/dag-xmnh01u" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: underline;">عرض التطبيق</a></p>
+                        </div>
+                        <div class="solution-card">
+                            <i class="fas fa-water"></i>
+                            <h4><a href="https://gemini.google.com/share/e79ef6d96dbd" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">محاكاة نظام رش حيوي</a></h4>
+                            <p>ابتكار نموذج محاكاة لتجربة رش الميكروبات ونظم التثبيت الحيوي قبل التطبيق الميداني. <a href="https://gemini.google.com/share/e79ef6d96dbd" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: underline;">عرض المحاكاة</a></p>
+                        </div>
+                        <div class="solution-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>تحليل البيانات والرصد الذكي</h4>
+                            <p>استخدام مجسات وتحليل بيانات لتوقع تحرك الكثبان وتوجيه الحلول الهندسية بطريقة دقيقة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" style="margin-bottom: 80px; padding-top: 60px;">
+            <div class="section-header">
+                <h2>فريق العمل</h2>
+            </div>
+            <p style="text-align:center; max-width:800px; margin: 0 auto 40px; color: var(--text-light); font-size: 1.1rem;">نخبة من المعلمات والطالبات المتميزات اللاتي عملن بشغف وإخلاص لإنجاح هذا المشروع الوطني.</p>
+            
+            <h3 style="text-align: center; color: var(--secondary); margin-bottom: 30px; font-size: 1.8rem;"><i class="fas fa-chalkboard-teacher"></i> المعلمات المشرفات</h3>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-bottom: 50px;">
+                <!-- Teacher 1 -->
+                <div class="team-card" style="width: 260px;">
+                    <div class="team-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4>أ. موزة الجعفري</h4>
+                    <p>معلمة مشرفة</p>
+                </div>
+                <!-- Teacher 2 -->
+                <div class="team-card" style="width: 260px;">
+                    <div class="team-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4>أ. فاطمة الروتلي</h4>
+                    <p>معلمة مشرفة</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; color: var(--secondary); margin-bottom: 30px; font-size: 1.8rem;"><i class="fas fa-user-graduate"></i> الطالبات</h3>
+            <div class="team-grid">
+                <!-- Student 1 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h4>ريماس العويسي</h4>
+                    <p>عضوة بالفريق</p>
+                </div>
+                <!-- Student 2 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h4>رحمة العويسي</h4>
+                    <p>عضوة بالفريق</p>
+                </div>
+                <!-- Student 3 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h4>رحاب العويسي</h4>
+                    <p>عضوة بالفريق</p>
+                </div>
+                <!-- Student 4 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h4>ضي العويسي</h4>
+                    <p>عضوة بالفريق</p>
+                </div>
+                <!-- Student 5 -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h4>شيماء العويسي</h4>
+                    <p>عضوة بالفريق</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="contact-section">
+            <div class="section-header" style="margin-bottom: 30px;">
+                <h2>انضم إلى المبادرة</h2>
+            </div>
+            <form action="#" method="POST"
+                onsubmit="event.preventDefault(); alert('تم إرسال الرسالة بنجاح! شكراً لدعمك.');">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="الاسم الكامل" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" placeholder="رسالتك أو اقتراحك للمشروع..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 15px;">إرسال رسالة <i
+                        class="fas fa-paper-plane" style="margin-right: 10px;"></i></button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p>مشروع المواطنة - سلطنة عمان © 2026</p>
+        <p>نضال من أجل بيئة مستدامة وطرق آمنة. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Carousel Logic -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Change slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                nav.style.padding = '10px 50px';
+            } else {
+                nav.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.05)';
+                nav.style.padding = '15px 50px';
+            }
+        });
+    </script>
+</body>
+
+</html>
